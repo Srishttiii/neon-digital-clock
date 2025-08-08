@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron&display=swap');
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(270deg, #ff00cc, #333399, #00ffff, #ff0080);
+  background-size: 800% 800%;
+  animation: gradientBG 20s ease infinite;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Orbitron', sans-serif;
+  color: white;
+  transition: background 1s ease;
+  overflow: hidden;
+}
+
+@keyframes gradientBG {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Smoke background container */
+#smoke-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: -1;
+  background: linear-gradient(270deg, #ff00cc, #333399, #00ffff, #ff0080);
+  background-size: 800% 800%;
+  animation: gradientBG 20s ease infinite;
+}
+
+/* Smoky colored circles */
+.smoke {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.3;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.smoke1 {
+  width: 250px;
+  height: 250px;
+  background: #ff4d94;
+  top: 10%;
+  left: 20%;
+  animation-name: smokeMove1;
+  animation-duration: 30s;
+}
+
+.smoke2 {
+  width: 300px;
+  height: 300px;
+  background: #3399ff;
+  top: 50%;
+  left: 70%;
+  animation-name: smokeMove2;
+  animation-duration: 40s;
+}
+
+.smoke3 {
+  width: 200px;
+  height: 200px;
+  background: #cc66ff;
+  top: 70%;
+  left: 40%;
+  animation-name: smokeMove3;
+  animation-duration: 35s;
+}
+
+@keyframes smokeMove1 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, 40px) scale(1.1); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes smokeMove2 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-40px, -30px) scale(1.05); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+@keyframes smokeMove3 {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(25px, -20px) scale(1.07); }
+  100% { transform: translate(0, 0) scale(1); }
+}
+
+/* Main container to keep content above smoke */
+.main-container {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Neon page title */
+.page-title {
+  font-size: 3rem;
+  color: #ff4d94;
+  text-align: center;
+  margin-bottom: 15px;
+  text-shadow:
+    0 0 8px #ff4d94,
+    0 0 20px #ff4d94,
+    0 0 30px #ff1a75,
+    0 0 40px #ff0066,
+    0 0 50px #e6005c;
+  user-select: none;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* Music play button */
+.music-btn {
+  background: #ff4d94;
+  color: #121212;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+}
+
+.music-btn:hover {
+  background: #e60073;
+  box-shadow: 0 0 12px #ff4d94;
+}
+
+/* Frosted glass clock container */
+.clock-container {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  padding: 30px 60px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  user-select: none;
+  margin-bottom: 20px;
+  text-align: center;
+  width: fit-content;
+}
+
+/* Neon clock text */
+.clock {
+  color: #ff4d94;
+  font-size: 6rem;
+  letter-spacing: 0.2em;
+  text-shadow:
+    0 0 8px #ff4d94,
+    0 0 20px #ff4d94,
+    0 0 30px #ff1a75,
+    0 0 40px #ff0066,
+    0 0 50px #e6005c;
+  user-select: none;
+}
+
+/* Chat styles */
+.chat-container {
+  width: 400px;
+  background: rgba(18, 18, 18, 0.8);
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 0 20px #ff4d94;
+  font-family: 'Arial', sans-serif;
+  color: white;
+}
+
+/* Chat messages */
+.chat-box {
+  height: 150px;
+  overflow-y: auto;
+  background: rgba(31, 31, 31, 0.85);
+  padding: 10px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 14px;
+  user-select: none;
+}
+
+/* Bot message container */
+.bot-message {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: #ff4d94;
+  font-weight: 600;
+}
+
+/* Bot profile pic */
+.bot-message img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  user-select: none;
+  box-shadow: 0 0 8px #ff4d94;
+}
+
+/* User message */
+.user-message {
+  margin-bottom: 8px;
+  color: #fff;
+  font-weight: 500;
+}
+
+/* Input and button styles */
+#chat-input {
+  width: 75%;
+  padding: 8px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: #333;
+  color: white;
+  transition: box-shadow 0.3s ease;
+}
+
+#chat-input:focus {
+  box-shadow: 0 0 8px #ff4d94;
+}
+
+#send-btn {
+  width: 20%;
+  padding: 8px;
+  border: none;
+  border-radius: 5px;
+  background: #ff4d94;
+  color: #121212;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  user-select: none;
+}
+
+#send-btn:hover {
+  background: #e60073;
+  box-shadow: 0 0 12px #ff4d94;
+}
+
+/* Glow pulse animation for bot text */
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow:
+      0 0 8px #ff4d94,
+      0 0 20px #ff4d94,
+      0 0 30px #ff1a75,
+      0 0 40px #ff0066,
+      0 0 50px #e6005c;
+    opacity: 1;
+  }
+  50% {
+    text-shadow:
+      0 0 12px #ff85b9,
+      0 0 30px #ff85b9,
+      0 0 45px #ff4d94,
+      0 0 60px #ff1a75,
+      0 0 75px #e6005c;
+    opacity: 0.8;
+  }
+}
+
+.glow-pulse {
+  animation: glowPulse 2s ease-in-out infinite;
+}
